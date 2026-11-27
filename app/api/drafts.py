@@ -482,7 +482,7 @@ def process_draft_reminders(
                           AND EXISTS (
                               SELECT 1 FROM submissions s
                               WHERE LOWER(TRIM(s.email)) = LOWER(TRIM(d.email))
-                                AND s.created_at >= d.created_at
+                                AND COALESCE(s.submitted_at, s.consent_timestamp) >= d.created_at
                           )
                     """)
 
