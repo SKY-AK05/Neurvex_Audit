@@ -665,8 +665,8 @@ class MockCursor:
             self.rowcount = len(self._results)
             return
 
-        if "from raw_submissions" in sql_lower:
-            sub_id = str(p[0])
+        if "from raw_submissions" in sql_lower and sql_lower.startswith("select"):
+            sub_id = str(p[0]) if p else ""
             r = self.store.raw_submissions.get(sub_id)
             if r:
                 if "from raw_submissions r" in sql_lower:
@@ -1040,6 +1040,11 @@ class MockCursor:
                     d_email = (d.get("email") or "").lower().strip()
                     for s in self.store.submissions.values():
                         if (s.get("email") or "").lower().strip() == d_email:
+                            d["submitted"] = True
+                    for r in self.store.raw_submissions.values():
+                        r_payload = r.get("payload") or {}
+                        r_email = (r_payload.get("email") or "").lower().strip() if isinstance(r_payload, dict) else ""
+                        if r_email and r_email == d_email:
                             d["submitted"] = True
                 self.rowcount = 1
                 return

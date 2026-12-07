@@ -231,8 +231,8 @@ def send_resume_email(email: str, name: str, company_name: str, resume_url: str)
                 sender_address, sender_name = get_sender_for_send(cur)
     except Exception as e:
         logger.error(f"Failed to load email settings for resume draft email: {e}")
-        sender_address = os.environ.get("ACS_SENDER_ADDRESS", "")
-        sender_name = os.environ.get("ACS_SENDER_NAME", "Orchvate")
+        sender_address = os.environ.get("ACS_SENDER_ADDRESS") or os.environ.get("ACS-SENDER-ADDRESS") or ""
+        sender_name = os.environ.get("ACS_SENDER_NAME") or os.environ.get("ACS-SENDER-NAME") or "Orchvate"
 
     if not sender_address:
         logger.error("No sender address configured for resume draft email")
@@ -266,8 +266,8 @@ def send_reminder_email(email: str, name: str, company_name: str, resume_url: st
                 sender_address, sender_name = get_sender_for_send(cur)
     except Exception as e:
         logger.error(f"Failed to load email settings for reminder email: {e}")
-        sender_address = os.environ.get("ACS_SENDER_ADDRESS", "")
-        sender_name = os.environ.get("ACS_SENDER_NAME", "Orchvate")
+        sender_address = os.environ.get("ACS_SENDER_ADDRESS") or os.environ.get("ACS-SENDER-ADDRESS") or ""
+        sender_name = os.environ.get("ACS_SENDER_NAME") or os.environ.get("ACS-SENDER-NAME") or "Orchvate"
 
     if not sender_address:
         logger.error("No sender address configured for reminder email")
@@ -470,19 +470,27 @@ def process_draft_reminders(
             interval_seconds = 2 * 3600
 
     sent_count = 0
+    candidates = []
     try:
         with get_db_connection() as conn:
             with conn:
                 with conn.cursor() as cur:
-                    # 1. Reconcile with submissions: if user completed the audit elsewhere, mark submitted
+                    # 1. Reconcile with submissions & raw_submissions: if user completed the audit elsewhere, mark submitted
                     cur.execute("""
                         UPDATE draft_submissions d
                         SET submitted = TRUE
                         WHERE d.submitted = FALSE
-                          AND EXISTS (
-                              SELECT 1 FROM submissions s
-                              WHERE LOWER(TRIM(s.email)) = LOWER(TRIM(d.email))
-                                AND COALESCE(s.submitted_at, s.consent_timestamp) >= d.created_at
+                          AND (
+                              EXISTS (
+                                  SELECT 1 FROM submissions s
+                                  WHERE LOWER(TRIM(s.email)) = LOWER(TRIM(d.email))
+                                    AND COALESCE(s.submitted_at, s.consent_timestamp) >= d.created_at
+                              )
+                              OR EXISTS (
+                                  SELECT 1 FROM raw_submissions r
+                                  WHERE LOWER(TRIM(r.payload->>'email')) = LOWER(TRIM(d.email))
+                                    AND r.created_at >= d.created_at
+                              )
                           )
                     """)
 
@@ -501,30 +509,41 @@ def process_draft_reminders(
                         FOR UPDATE SKIP LOCKED
                     """, (interval_seconds, limit))
                     candidates = cur.fetchall()
-                    for row in candidates:
-                        draft_id, email, company_name, form_state = row
-                        if isinstance(form_state, str):
-                            try:
-                                form_state = json.loads(form_state)
-                            except Exception:
-                                form_state = {}
-                        name = form_state.get("name", "there") if isinstance(form_state, dict) else "there"
-                        exp = datetime.now(timezone.utc) + timedelta(days=30)
-                        token = jwt.encode({"draft_id": str(draft_id), "exp": exp}, JWT_SECRET, algorithm="HS256")
-                        resume_url = f"{FRONTEND_URL}/resume?token={token}"
-                        
-                        send_reminder_email(email, name, company_name, resume_url)
-                        
-                        cur.execute("""
+    except Exception as e:
+        logger.error(f"Error checking eligible draft reminders: {e}")
+        return 0
+
+    # 3. Dispatch emails outside the database transaction pool to prevent pool starvation
+    for row in candidates:
+        draft_id, email, company_name, form_state = row
+        if isinstance(form_state, str):
+            try:
+                form_state = json.loads(form_state)
+            except Exception:
+                form_state = {}
+        name = form_state.get("name", "there") if isinstance(form_state, dict) else "there"
+        exp = datetime.now(timezone.utc) + timedelta(days=30)
+        token = jwt.encode({"draft_id": str(draft_id), "exp": exp}, JWT_SECRET, algorithm="HS256")
+        resume_url = f"{FRONTEND_URL}/resume?token={token}"
+
+        try:
+            send_reminder_email(email, name, company_name, resume_url)
+
+            # Record successful dispatch in a quick atomic transaction (< 5ms)
+            with get_db_connection() as update_conn:
+                with update_conn:
+                    with update_conn.cursor() as update_cur:
+                        update_cur.execute("""
                             UPDATE draft_submissions
                             SET reminder_sent_at = NOW(),
                                 reminder_count = reminder_count + 1
                             WHERE id = %s
                         """, (str(draft_id),))
-                        sent_count += 1
-                        logger.info("Sent draft reminder email to %s (company: %s, draft: %s)", email, company_name, draft_id)
-    except Exception as e:
-        logger.error(f"Error processing draft reminders: {e}")
+            sent_count += 1
+            logger.info("Sent draft reminder email to %s (company: %s, draft: %s)", email, company_name, draft_id)
+        except Exception as email_err:
+            logger.error("Failed to dispatch draft reminder email to %s (draft: %s): %s", email, draft_id, email_err)
+
     return sent_count
 
 @router.post("/reminders/process")

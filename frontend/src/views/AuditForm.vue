@@ -9,9 +9,8 @@
 
         <!-- Pathway 2: Invitation Mode (Employee filling for organization) -->
         <template v-if="isInvitationMode">
-          <p class="success-lead">Your responses have been successfully recorded.</p>
-          <p>Thank you for sharing your perspective for <strong>{{ form.company_name }}</strong>. Every response helps build a more complete, authentic picture of workplace neuro-inclusion.</p>
-          <p>Once all NIWI responses have been brought together, the Leadership team will receive a consolidated organizational report. A snapshot of collective findings and key insights will also be shared with everyone who participated.</p>
+          <p class="success-lead">Thank you for completing the NIWI (Neuro Inclusion Workplace Index) assessment.</p>
+          <p>Your responses will help build a picture of neuro-inclusion across your organisation<span v-if="submittedSnapshot.company_name"> (<strong>{{ submittedSnapshot.company_name }}</strong>)</span>. Leadership will receive a detailed report with inclusion maturity scores, dimension-level insights and actionable recommendations. Following their review, key findings and insights will be shared with employees.</p>
           <div class="success-confidential-note">
             <svg class="lock-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             Your individual responses remain strictly confidential and are aggregated into overall organizational insights.
@@ -20,9 +19,9 @@
 
         <!-- Pathway 1: Direct Public Assessment (Self/Organization submission) -->
         <template v-else>
-          <p class="success-lead">Your organization's assessment has been successfully recorded.</p>
-          <p>Thank you for completing the NeuroMark Inclusion Workplace Index (NIWI) for <strong>{{ form.company_name || 'your organization' }}</strong>.</p>
-          <p>Our team is currently reviewing your assessment data. Once our review and scoring analysis are complete, your detailed inclusion maturity scores, dimension breakdown, and actionable recommendations will be shared directly with you over email at <strong>{{ form.email }}</strong>.</p>
+          <p class="success-lead">Thank you for completing the NIWI (Neuro Inclusion Workplace Index) assessment.</p>
+          <p>Your responses will help build a picture of neuro-inclusion across your organisation<span v-if="submittedSnapshot.company_name"> (<strong>{{ submittedSnapshot.company_name }}</strong>)</span>. Leadership will receive a detailed report with inclusion maturity scores, dimension-level insights and actionable recommendations. Following their review, key findings and insights will be shared with employees.</p>
+          <p v-if="submittedSnapshot.email">Your report summary and insights will be shared with you at <strong>{{ submittedSnapshot.email }}</strong>.</p>
           <div class="success-actions">
             <a href="/" class="btn-success-action">Return to Home</a>
             <a href="https://orchvate.com" target="_blank" rel="noopener" class="btn-success-action btn-outline">Explore Orchvate Solutions &rarr;</a>
@@ -103,7 +102,10 @@
               The Neuro-Inclusive Workplace Index (NIWI) is a structured self-assessment designed to capture perspectives from across the organisation on its neuroinclusive practices and workplace experience.
             </p>
             <p class="hero-desc anim-hero-p2">
-              The collated findings help leaders, HR and DEI teams understand what is working well and identify opportunities to strengthen neuroinclusion across the organisation.
+              The collated findings provide an overall maturity index, segment-wise maturity insights and insights across each dimension, helping leaders, HR and DEI teams understand strengths, identify areas for improvement and prioritise opportunities to strengthen neuroinclusion.
+            </p>
+            <p class="hero-desc anim-hero-p2">
+              A detailed organisational report will be shared with Leadership, and following their review, a summary of key findings and insights will be shared with employees.
             </p>
 
             <div class="hero-highlight-box anim-hero-p3">
@@ -767,7 +769,7 @@
                 <!-- Left: Guide card -->
                 <div class="instr-left-card">
                   <h2 class="instr-card-title">Before you begin</h2>
-                  <p class="instr-card-subtitle">Here's what to expect before you begin the audit.</p>
+                  <p class="instr-card-subtitle">Here's what to expect before you begin the assessment.</p>
 
                   <div class="instr-points-list">
                     <div class="instr-point-item">
@@ -812,6 +814,20 @@
                       </div>
                       <p class="instr-point-text">
                         Please read each statement carefully and choose the option that best reflects your <strong>current reality</strong> rather than intention.
+                      </p>
+                    </div>
+
+                    <div class="instr-point-divider"></div>
+
+                    <div class="instr-point-item">
+                      <div class="instr-point-icon">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                      </div>
+                      <p class="instr-point-text">
+                        For multi-site organisations, answer based on the practices you are aware of across the organisation. If you are not familiar with practices at other sites, base your response on your own site.
                       </p>
                     </div>
                   </div>
@@ -864,7 +880,7 @@
                       <span class="instr-right-badge">WHAT EACH SEGMENT COVERS</span>
                       <h3 class="instr-right-title">The Segments Covered</h3>
                       <p class="instr-right-meta">
-                        The audit is organised into 8 key segments, each with 5 statements covering different aspects of neuro-inclusion in the workplace.
+                        The assessment is organised into 8 key segments, each with 5 statements covering different aspects of neuro-inclusion in the workplace.
                       </p>
                     </div>
                   </div>
@@ -875,11 +891,6 @@
                       <div class="instr-seg-content">
                         <h4 class="instr-seg-title">{{ s.title }}</h4>
                         <p class="instr-seg-summary">{{ s.summary }}</p>
-                      </div>
-                      <div class="instr-seg-arrow">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                          <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
                       </div>
                     </div>
                   </div>
@@ -925,17 +936,23 @@
               <div v-if="currentSection.gatingQuestion && form[currentSection.gatingField] !== 'Yes'" class="q-block gating-block leading-gating-block">
                 <div class="gating-eligibility-label">Section Eligibility</div>
                 <p class="q-text"><strong>{{ currentSection.gatingQuestion }}</strong></p>
-                <div class="options">
+                <div class="options" role="radiogroup" :aria-label="currentSection.gatingQuestion">
                   <button
+                    v-for="(gOpt, gIdx) in ['Yes', 'No']"
+                    :key="gOpt"
                     type="button"
-                    :class="['opt-btn', form[currentSection.gatingField] === 'Yes' ? 'selected' : '']"
-                    @click="form[currentSection.gatingField] = 'Yes'"
-                  >Yes</button>
-                  <button
-                    type="button"
-                    :class="['opt-btn', form[currentSection.gatingField] === 'No' ? 'selected' : '']"
-                    @click="form[currentSection.gatingField] = 'No'"
-                  >No</button>
+                    role="radio"
+                    :aria-checked="form[currentSection.gatingField] === gOpt"
+                    :tabindex="form[currentSection.gatingField] === gOpt || (!form[currentSection.gatingField] && gIdx === 0) ? 0 : -1"
+                    :class="['opt-btn', form[currentSection.gatingField] === gOpt ? 'selected' : '']"
+                    @click="form[currentSection.gatingField] = gOpt"
+                    @keydown.space.prevent="form[currentSection.gatingField] = gOpt"
+                    @keydown.enter.prevent="form[currentSection.gatingField] = gOpt"
+                    @keydown="handleRadioKeydown($event, currentSection.gatingField, ['Yes', 'No'])"
+                  >
+                    <span v-if="form[currentSection.gatingField] === gOpt" class="radio-indicator" aria-hidden="true">✓</span>
+                    <span>{{ gOpt }}</span>
+                  </button>
                 </div>
                 <p class="gating-guidance">If a context exists—even occasionally—the question is applicable. Please answer based on how these environments are typically experienced, not how often they are used.</p>
                 <span v-if="errors[currentSection.gatingField]" class="field-err">Please select an answer</span>
@@ -965,15 +982,48 @@
                     <span class="q-short">{{ q.short }}</span>
                   </div>
                   <p class="q-text">{{ q.text }}</p>
-                  <div class="options">
+                  <p v-if="q.field === 'q37' || q.liner" class="q-helper-liner">
+                    {{ q.liner || (q.field === 'q37' ? 'Select N/A if your organisation does not have a physical customer-facing environment.' : '') }}
+                  </p>
+                  <div class="options" role="radiogroup" :aria-label="`Question ${(currentStep - 4) * 5 + qi + 1}: ${q.short}`">
                     <button
-                      v-for="opt in (q.field === 'q37' ? [...options, 'N/A'] : options)" :key="opt"
+                      v-for="(opt, optIdx) in (q.field === 'q37' ? [...options, 'N/A'] : options)" :key="opt"
                       type="button"
+                      role="radio"
+                      :aria-checked="form[q.field] === opt"
+                      :tabindex="form[q.field] === opt || (!form[q.field] && optIdx === 0) ? 0 : -1"
                       :class="['opt-btn', form[q.field] === opt ? 'selected' : '']"
                       @click="form[q.field] = opt"
-                    >{{ opt }}</button>
+                      @keydown.space.prevent="form[q.field] = opt"
+                      @keydown.enter.prevent="form[q.field] = opt"
+                      @keydown="handleRadioKeydown($event, q.field, q.field === 'q37' ? [...options, 'N/A'] : options)"
+                    >
+                      <span v-if="form[q.field] === opt" class="radio-indicator" aria-hidden="true">✓</span>
+                      <span>{{ opt }}</span>
+                    </button>
                   </div>
                   <span v-if="errors[q.field]" class="field-err">Please select an answer</span>
+                </div>
+
+                <!-- Optional Dimension Comments / Context Block -->
+                <div v-if="currentSection" class="dimension-comment-block">
+                  <label :for="`note_${currentSection.id}`" class="dimension-comment-label">
+                    Anything you would like to add about your responses in this section? <span class="optional-tag">Optional</span>
+                  </label>
+                  <p class="dimension-comment-hint">
+                    Please feel free to share any context, examples, comments or anything else that may help us better understand your responses in this dimension.
+                  </p>
+                  <textarea
+                    :id="`note_${currentSection.id}`"
+                    v-model="form[`note_${currentSection.id}`]"
+                    class="dimension-comment-textarea"
+                    placeholder="Enter any dimension-specific comments here..."
+                    maxlength="1000"
+                    rows="3"
+                  ></textarea>
+                  <div class="dimension-comment-char-count">
+                    {{ (form[`note_${currentSection.id}`] || '').length }} / 1000 characters
+                  </div>
                 </div>
               </template>
             </div><!-- end questions-list -->
@@ -990,7 +1040,6 @@
 
               <div class="step-nav-mid">
                 <SaveContinueButton v-if="currentStep >= 2" :onSave="handleManualSave" />
-                <button v-if="currentStep > 3" class="btn-start-fresh" @click="startFresh" type="button">↺ Start Fresh</button>
               </div>
 
               <button
@@ -999,7 +1048,7 @@
                 @click="nextStep"
                 type="button"
               >
-                {{ currentStep === 3 ? 'Start Audit →' : 'Next →' }}
+                {{ currentStep === 3 ? "Let's Begin →" : 'Next →' }}
               </button>
               <button
                 v-else
@@ -1008,7 +1057,7 @@
                 :disabled="submitting"
                 type="button"
               >
-                {{ submitting ? 'Submitting…' : 'Submit Audit ✓' }}
+                {{ submitting ? 'Submitting…' : 'Submit Assessment ✓' }}
               </button>
             </div>
             <!-- Explicit scroll clearance spacer to ensure buttons are never truncated -->
@@ -1086,6 +1135,7 @@ function onLogoClick() {
 }
 
 const submitted       = ref(false);
+const submittedSnapshot = reactive({ company_name: "", email: "" });
 const asyncStatus     = ref("PENDING");
 const submitting      = ref(false);
 const submitError     = ref("");
@@ -1352,6 +1402,15 @@ const form = reactive({
   has_physical_workspace: "",
   has_suppliers: "",
   suggestions: "",
+  // Section Dimension Comments (P7-02)
+  note_lc: "",
+  note_ro: "",
+  note_we: "",
+  note_be: "",
+  note_tm: "",
+  note_ca: "",
+  note_pc: "",
+  note_sp: "",
   ...Object.fromEntries(DEFAULT_SECTIONS.flatMap(s => s.questions.map(q => [q.field, ""])))
 });
 
@@ -1468,7 +1527,8 @@ const {
   restoreLocalDraft,
   clearDraft,
   draftId,
-  draftRestored
+  draftRestored,
+  isSubmitted
 } = useDraftSaving(form, currentStep);
 
 async function handleManualSave() {
@@ -1584,8 +1644,19 @@ onMounted(async () => {
     console.warn("Error loading sections from API, using default sections", e);
   } finally {
     isLoading.value = false;
+    const urlToken = form.t || form.invitation_token;
+    const urlCompanyName = form.company_name;
+    const urlIsOrgFromLink = isOrgFromLink.value;
+    const urlIsInvitationMode = isInvitationMode.value;
+
     const restored = restoreLocalDraft();
-    if (restored && (form.t || form.invitation_token)) {
+    if (urlToken) {
+      form.t = urlToken;
+      form.invitation_token = urlToken;
+      if (urlCompanyName) form.company_name = urlCompanyName;
+      isOrgFromLink.value = urlIsOrgFromLink;
+      isInvitationMode.value = urlIsInvitationMode;
+    } else if (restored && (form.t || form.invitation_token)) {
       isInvitationMode.value = true;
       isOrgFromLink.value = true;
     }
@@ -1810,6 +1881,36 @@ function prevStep() {
   }
 }
 
+function handleRadioKeydown(event, field, opts) {
+  if (!Array.isArray(opts) || opts.length === 0) return;
+  const key = event.key;
+  if (!["ArrowLeft", "ArrowUp", "ArrowRight", "ArrowDown", "Home", "End"].includes(key)) {
+    return;
+  }
+  event.preventDefault();
+  const currentIdx = opts.indexOf(form[field]);
+  let nextIdx = 0;
+  if (key === "Home") {
+    nextIdx = 0;
+  } else if (key === "End") {
+    nextIdx = opts.length - 1;
+  } else if (key === "ArrowLeft" || key === "ArrowUp") {
+    nextIdx = currentIdx <= 0 ? opts.length - 1 : currentIdx - 1;
+  } else if (key === "ArrowRight" || key === "ArrowDown") {
+    nextIdx = currentIdx === -1 || currentIdx >= opts.length - 1 ? 0 : currentIdx + 1;
+  }
+  form[field] = opts[nextIdx];
+  const group = event.currentTarget?.closest('[role="radiogroup"]');
+  if (group) {
+    nextTick(() => {
+      const radios = group.querySelectorAll('[role="radio"]');
+      if (radios[nextIdx]) {
+        radios[nextIdx].focus();
+      }
+    });
+  }
+}
+
 function resetForm() {
   form.name = "";
   form.company_name = "";
@@ -1831,6 +1932,10 @@ function resetForm() {
   form.consent_given = false;
   form.has_physical_workspace = "";
   form.has_suppliers = "";
+  form.suggestions = "";
+  ["lc", "ro", "we", "be", "tm", "ca", "pc", "sp"].forEach(id => {
+    form[`note_${id}`] = "";
+  });
   allQuestionFields.value.forEach(f => {
     form[f] = "";
   });
@@ -1889,6 +1994,7 @@ function generateIdempotencyKey() {
 }
 
 function startFresh() {
+  isSubmitted.value = false;
   resetForm();
   clearDraft();
   idempotencyKey.value = "";
@@ -1915,6 +2021,9 @@ async function submit() {
     //    (since q37 becomes non-applicable, calculate section score based on 4 questions instead of 5)
     
     const res = await submitAudit({ ...form, draft_id: draftId.value, idempotency_key: idempotencyKey.value });
+    submittedSnapshot.company_name = form.company_name || "";
+    submittedSnapshot.email = form.email || "";
+    isSubmitted.value = true;
     clearDraft();
     resetForm();
     idempotencyKey.value = "";
@@ -5933,15 +6042,14 @@ html {
   border-radius: 14px;
   padding: 1.15rem 1.2rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   cursor: default;
 }
 
 .instr-segment-card:hover {
-  border-color: var(--c-accent, #04907C);
-  box-shadow: 0 4px 14px rgba(4, 144, 124, 0.08);
-  transform: translateY(-1px);
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .instr-seg-badge {
@@ -5984,17 +6092,7 @@ html {
 }
 
 .instr-seg-arrow {
-  color: #94A3B8;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  margin-left: 0.25rem;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.instr-segment-card:hover .instr-seg-arrow {
-  color: var(--c-accent, #04907C);
-  transform: translateX(2px);
+  display: none;
 }
 
 @media (max-width: 1140px) {
@@ -6475,6 +6573,89 @@ html {
   font-weight: 700 !important;
   box-shadow: 0 4px 14px rgba(22, 16, 87, 0.2) !important;
   transform: translateY(-1px) !important;
+}
+
+.opt-btn:focus-visible {
+  outline: 3px solid #04907C !important;
+  outline-offset: 2px !important;
+}
+
+.radio-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.q-helper-liner {
+  font-size: 0.8125rem;
+  color: #475569;
+  background: #F1F5F9;
+  border-left: 3px solid #04907C;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  margin: -0.25rem 0 0.75rem;
+  line-height: 1.45;
+}
+
+.dimension-comment-block {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+}
+
+.dimension-comment-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 0.25rem;
+}
+
+.dimension-comment-label .optional-tag {
+  font-weight: 400;
+  color: #64748B;
+  font-size: 0.8rem;
+}
+
+.dimension-comment-hint {
+  font-size: 0.78rem;
+  color: #64748B;
+  margin: 0 0 0.65rem;
+  line-height: 1.4;
+}
+
+.dimension-comment-textarea {
+  width: 100%;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  color: #1E293B;
+  background: #FFFFFF;
+  resize: vertical;
+  min-height: 72px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dimension-comment-textarea:focus {
+  outline: none;
+  border-color: #04907C;
+  box-shadow: 0 0 0 3px rgba(4, 144, 124, 0.15);
+}
+
+.dimension-comment-char-count {
+  text-align: right;
+  font-size: 0.72rem;
+  color: #94A3B8;
+  margin-top: 0.35rem;
 }
 
 /* Gating Question Callout Block */

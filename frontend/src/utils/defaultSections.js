@@ -47,7 +47,7 @@ export const DEFAULT_SECTIONS = [
     questions: [
       { field: "q15", short: "Lifecycle Adjustments", text: "Workplace adjustments are available and accessible at all stages of the employee lifecycle (e.g., recruitment, onboarding, day-to-day work, progression, and transitions)." },
       { field: "q16", short: "Clear Adjustment Pathways", text: "There are clear, well-communicated pathways for employees to request adjustments or access support, and this information is easy to find and understand across the organisation." },
-      { field: "q17", short: "Manager & HR Training", text: "Managers, HR, and people teams receive training on neurodiversity and are equipped to identify, discuss, and implement workplace adjustments tailored to individual needs." },
+      { field: "q17", short: "Manager & HR Training", text: "Managers, HR, and people teams are equipped to explore, discuss, and implement workplace adjustments tailored to individual needs." },
       { field: "q18", short: "Built-In Inclusive Practices", text: "Where possible, inclusive practices are built into standard ways of working (e.g., flexible communication, clear documentation, meeting norms), reducing the need for individuals to request adjustments." },
       { field: "q19", short: "Regular Policy Review", text: "Adjustment policies and processes are regularly reviewed, using employee and manager feedback as well as data (where available) to assess effectiveness and improve over time." },
     ],
@@ -66,9 +66,9 @@ export const DEFAULT_SECTIONS = [
     questions: [
       { field: "q20", short: "Universal Design Principles", text: "Workplace environments are designed or adapted using inclusive (universal design) principles to reduce sensory and accessibility barriers." },
       { field: "q21", short: "Sensory Impact Consideration", text: "We consider sensory impact in environmental decisions (e.g., lighting, noise, colours, materials, odours) and take steps to minimise common stressors." },
-      { field: "q22", short: "Varied Workspaces", text: "Employees have access to different types of workspaces (e.g., quiet, low-stimulation, collaborative), rather than a one-size-fits-all environment." },
+      { field: "q22", short: "Varied Workspaces", text: "The physical workspace offers flexibility and choice in how and where employees work, including different workspace, seating and workstation options." },
       { field: "q23", short: "Quiet & Low-Stimulation Spaces", text: "There are designated quiet or low-stimulation spaces available for employees to focus, take breaks, or regulate when needed." },
-      { field: "q24", short: "Hybrid & Remote Balance", text: "Our organisation addresses sensory barriers within physical workplaces rather than relying on remote or hybrid work as the primary solution for inclusion." },
+      { field: "q24", short: "Hybrid & Remote Balance", text: "Physical workplace barriers are addressed while hybrid/remote work remains available where it meets role requirements and individual needs." },
     ],
   },
   {
@@ -81,8 +81,8 @@ export const DEFAULT_SECTIONS = [
     tip: "Review whether performance criteria reward only one style of communication or collaboration.",
     questions: [
       { field: "q25", short: "Inclusive Leadership Training", text: "Managers and team leads are trained on inclusive leadership practices and apply them in their day-to-day management." },
-      { field: "q26", short: "Structured Feedback", text: "Managers provide regular, structured feedback that is specific, evidence-based, and balanced (recognising strengths as well as areas for development)." },
-      { field: "q27", short: "Wellbeing & Coaching Support", text: "Employees have access to appropriate support (e.g., coaching, wellbeing resources, or specialist support where needed) to help them work effectively and build on their strengths." },
+      { field: "q26", short: "Structured Feedback", text: "Managers provide regular, structured and balanced feedback, considering workplace barriers or unmet adjustment needs that may affect performance." },
+      { field: "q27", short: "Wellbeing & Coaching Support", text: "Employees have access to support suited to their individual needs (e.g., coaching, wellbeing resources, or specialist support where needed) to help them work effectively and build on their strengths." },
       { field: "q28", short: "Accessible Learning & Development", text: "Learning and development opportunities are designed to be accessible and inclusive by default (e.g., clear content, flexible formats, self-paced options, inclusive assessments)." },
       { field: "q29", short: "Strengths-Based Development", text: "Regular career and development conversations take place, using a strengths-based approach, with clear development plans and appropriate support to help employees progress." },
     ],
@@ -98,9 +98,9 @@ export const DEFAULT_SECTIONS = [
     questions: [
       { field: "q30", short: "Neuro-Inclusive Communication", text: "Employees are trained to communicate in neuro-inclusive ways, including understanding different communication styles and how to adapt for internal and external audiences." },
       { field: "q31", short: "Clear & Structured Communication", text: "Instructions, expectations, feedback and deadlines are communicated clearly, consistently and in a structured way to reduce ambiguity and support different information-processing needs." },
-      { field: "q32", short: "Accessible Formats", text: "Information is available in accessible formats where needed (e.g., transcripts, captions, recordings, screen reader compatibility), and accessibility features are actively supported and encouraged." },
-      { field: "q33", short: "Inclusive Language", text: "We use inclusive, respectful language when communicating about neurodiversity, and aim to frame differences in a strengths-based and non-stigmatising way." },
-      { field: "q34", short: "Feedback & Improvement", text: "Our organisation has structured mechanisms to collect, review and act on feedback from employees and external stakeholders on communication and accessibility." },
+      { field: "q32", short: "Accessible Formats", text: "Information is available in usable and accessible formats where needed (e.g., transcripts, captions, recordings), and accessibility features (e.g., screen reader compatibility, alt text, colour contrast) are actively supported and encouraged." },
+      { field: "q33", short: "Inclusive Language", text: "We use inclusive, respectful and non-stigmatising language when communicating about neurodiversity, recognising both individual strengths and the barriers or support needs people may experience." },
+      { field: "q34", short: "Feedback & Improvement", text: "Our organisation has structured mechanisms to collect, review and act on feedback from employees and external stakeholders on communication and accessibility, with clear ownership and follow-through." },
     ],
   },
   {
@@ -114,9 +114,9 @@ export const DEFAULT_SECTIONS = [
     questions: [
       { field: "q35", short: "Neuro-Inclusive Design", text: "The organisation applies clear, structured and neuro-inclusive design principles across all its products, services and customer communication channels, including websites, digital platforms, social media and physical materials." },
       { field: "q36", short: "Multiple Contact Channels", text: "Customers are able to engage through a range of contact methods (e.g., email, phone, webchat, written communication), allowing them to choose what works best for them." },
-      { field: "q37", short: "Sensory-Aware Environments", text: "Physical customer environments are designed or adapted to reduce sensory overload where possible (e.g., managing noise, lighting, crowding, and visual stimuli).", allowNA: true },
+      { field: "q37", short: "Sensory-Aware Environments", text: "Physical customer environments are designed or adapted to reduce sensory overload where possible (e.g., managing noise, lighting, crowding, and visual stimuli).", allowNA: true, liner: "Select N/A if your organisation does not have a physical customer-facing environment." },
       { field: "q38", short: "Staff Neurodiversity Training", text: "Employees involved in product design and customer service are trained in neurodiversity awareness and inclusive practices." },
-      { field: "q39", short: "Regular Inclusivity Assessment", text: "We regularly assess the neuro-inclusivity of products and customer interactions (e.g., user testing, audits, feedback) and make improvements based on what we learn." },
+      { field: "q39", short: "Regular Inclusivity Assessment", text: "We regularly assess the neuro-inclusivity of products and customer interactions with input from neurodivergent users (e.g., through feedback, audits or user testing) and make improvements based on what we learn." },
     ],
   },
   {
@@ -132,7 +132,7 @@ export const DEFAULT_SECTIONS = [
     naAllowed: true,
     questions: [
       { field: "q40", short: "Neuro-Inclusive Supplier Comms", text: "Documents and communications with suppliers are clear, structured, and presented in neuro-inclusive formats across both digital and physical channels." },
-      { field: "q41", short: "Inclusive Procurement Criteria", text: "When assessing and selecting suppliers, we consider their commitment to inclusive practices, including neurodiversity where possible." },
+      { field: "q41", short: "Inclusive Procurement Criteria", text: "When selecting new suppliers and reviewing existing suppliers, we consider their commitment to inclusive practices, including neurodiversity where possible." },
       { field: "q42", short: "Procurement Staff Training", text: "Employees involved in procurement and supply chain management are trained in neurodiversity awareness and inclusive practices." },
       { field: "q43", short: "Multiple Supplier Contact Methods", text: "Suppliers and vendors are able to engage through a range of contact methods (e.g., email, phone, written communication), supporting different communication preferences." },
       { field: "q44", short: "Supplier Feedback Mechanisms", text: "There are clear opportunities for suppliers and partners to provide feedback on our processes, and this feedback is used to improve inclusivity over time." },

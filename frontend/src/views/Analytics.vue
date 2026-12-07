@@ -83,7 +83,7 @@
               <select id="source-select" v-model="selectedSourceFilter" aria-label="Filter by Submission Source">
                 <option value="all">All Submission Types</option>
                 <option value="direct">Direct Website Submissions</option>
-                <option value="invitation">Invitation Link Audits</option>
+                <option value="invitation">Invitation Link Assessments</option>
               </select>
             </div>
           </div>
@@ -137,7 +137,7 @@
       <div v-else-if="filteredSubmissions.length === 0" class="analytics-empty-card">
         <div class="empty-icon">📊</div>
         <h3>No Submissions Found Matching Filters</h3>
-        <p>No audit submissions match your selected organisation, date range, or submission method.</p>
+        <p>No assessment submissions match your selected organisation, date range, or submission method.</p>
         <button class="btn btn-primary btn-sm" @click="resetFilters">Clear Active Filters</button>
       </div>
 
@@ -150,7 +150,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
             </div>
             <div class="kpi-content">
-              <span class="kpi-label">Total Audits Analyzed</span>
+              <span class="kpi-label">Total Assessments Analyzed</span>
               <div class="kpi-value-row">
                 <span class="kpi-value">{{ filteredSubmissions.length }}</span>
                 <span class="kpi-sub">across {{ activeOrgCount }} {{ activeOrgCount === 1 ? 'org' : 'orgs' }}</span>
@@ -368,7 +368,7 @@
                     <div class="smc-bar-fill" :style="{ width: `${(ndAvgScore / 20) * 100}%` }"></div>
                   </div>
                   <span class="smc-group-score">{{ ndAvgScore }} / 20</span>
-                  <span class="smc-group-count">({{ ndCount }} audits)</span>
+                  <span class="smc-group-count">({{ ndCount }} assessments)</span>
                 </div>
 
                 <div class="smc-group-row">
@@ -377,7 +377,7 @@
                     <div class="smc-bar-fill" :style="{ width: `${(ntAvgScore / 20) * 100}%` }"></div>
                   </div>
                   <span class="smc-group-score">{{ ntAvgScore }} / 20</span>
-                  <span class="smc-group-count">({{ ntCount }} audits)</span>
+                  <span class="smc-group-count">({{ ntCount }} assessments)</span>
                 </div>
               </div>
 
@@ -404,7 +404,7 @@
                     <div class="smc-bar-fill" :style="{ width: `${(leaderAvgScore / 20) * 100}%` }"></div>
                   </div>
                   <span class="smc-group-score">{{ leaderAvgScore }} / 20</span>
-                  <span class="smc-group-count">({{ leaderCount }} audits)</span>
+                  <span class="smc-group-count">({{ leaderCount }} assessments)</span>
                 </div>
 
                 <div class="smc-group-row">
@@ -413,7 +413,7 @@
                     <div class="smc-bar-fill" :style="{ width: `${(icAvgScore / 20) * 100}%` }"></div>
                   </div>
                   <span class="smc-group-score">{{ icAvgScore }} / 20</span>
-                  <span class="smc-group-count">({{ icCount }} audits)</span>
+                  <span class="smc-group-count">({{ icCount }} assessments)</span>
                 </div>
               </div>
 
@@ -820,7 +820,7 @@ async function renderCharts() {
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => `${ctx.label}: ${ctx.raw} audits`
+              label: (ctx) => `${ctx.label}: ${ctx.raw} assessments`
             }
           }
         }

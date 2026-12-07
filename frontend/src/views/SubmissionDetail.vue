@@ -233,6 +233,9 @@
               <span class="dim-val" v-else>{{ sub[`${d.key}_score`] }}/20</span>
             </div>
             <p class="dim-commentary">{{ getCommentary(d.key, editingScores ? editScoresForm[`${d.key}_score`] : sub[`${d.key}_score`]) }}</p>
+            <div v-if="sub[`note_${d.key}`] || (sub.answers && sub.answers[`note_${d.key}`])" class="dim-user-note">
+              <strong>Respondent Note:</strong> {{ sub[`note_${d.key}`] || sub.answers[`note_${d.key}`] }}
+            </div>
           </div>
         </div>
       </div>
@@ -984,6 +987,16 @@ h2 {
 .dim-label { font-size: 0.9rem; font-family: 'Fraunces', serif; font-weight: 700; }
 .dim-val { font-size: 0.9rem; font-weight: 700; }
 .dim-commentary { font-size: 0.85rem; line-height: 1.5; color: #475569; }
+.dim-user-note {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #F1F5F9;
+  border-left: 3px solid #04907C;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  color: #1E293B;
+  line-height: 1.4;
+}
 .low-score { background: #FFF5F5; border-color: #FECACA; }
 .med-score { background: #FFFBEB; border-color: #FDE68A; }
 .high-score { background: #F0FDF4; border-color: #BBF7D0; }

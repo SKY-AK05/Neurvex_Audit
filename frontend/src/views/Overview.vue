@@ -3,9 +3,9 @@
     <!-- Hero / Main Search Banner matching Reference Image -->
     <section class="hero-section" aria-label="Dashboard Search Banner">
       <div class="hero-content">
-        <h1 class="hero-title">Neurodiversity &amp; Inclusion Audits</h1>
+        <h1 class="hero-title">Neurodiversity &amp; Inclusion Assessments</h1>
         <p class="hero-subtitle">
-          Explore latest organization audit submissions, evaluate workplace inclusion maturity levels, and manage actionable reports.
+          Explore latest organization assessment submissions, evaluate workplace inclusion maturity levels, and manage actionable reports.
         </p>
 
         <!-- Search Bar with Location/Sector Dropdown and CTA -->
@@ -51,8 +51,8 @@
     <!-- Subheader / Results Count & Action Controls -->
     <div class="results-header-bar">
       <div class="results-header-left">
-        <h2 class="results-title">Total Audits</h2>
-        <span class="results-count-pill">{{ filteredSubmissions.length }} audit results</span>
+        <h2 class="results-title">Total Assessments</h2>
+        <span class="results-count-pill">{{ filteredSubmissions.length }} assessment results</span>
 
         <!-- Active Filter Tags -->
         <div class="active-tags-list" v-if="hasActiveFilters">
@@ -113,7 +113,7 @@
         </div>
 
         <!-- Action CTAs -->
-        <button class="btn btn-outline-retro" @click="copyAuditLink" type="button" :title="linkCopied ? 'Link Copied!' : 'Copy Audit Link'">
+        <button class="btn btn-outline-retro" @click="copyAuditLink" type="button" :title="linkCopied ? 'Link Copied!' : 'Copy Assessment Link'">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           {{ linkCopied ? 'Copied!' : 'Copy Link' }}
         </button>
@@ -127,7 +127,7 @@
     <!-- Main Two-Column Layout -->
     <div class="main-dashboard-grid">
       <!-- Left Sidebar: Filters Card -->
-      <aside class="filters-sidebar-card" :class="{ collapsed: isFiltersCollapsed }" aria-label="Audit Filters">
+      <aside class="filters-sidebar-card" :class="{ collapsed: isFiltersCollapsed }" aria-label="Assessment Filters">
         <div class="filters-card-header" @click="isFiltersCollapsed = !isFiltersCollapsed">
           <span class="filters-title">Filters</span>
           <button class="filter-toggle-icon" type="button" :aria-label="isFiltersCollapsed ? 'Expand filters' : 'Collapse filters'">
@@ -172,7 +172,7 @@
 
           <!-- Audit Status Filter (Job Type in Reference) -->
           <div class="filter-section">
-            <span class="filter-section-title">Audit Status</span>
+            <span class="filter-section-title">Assessment Status</span>
             <div class="filter-checkbox-grid">
               <label class="custom-checkbox-row">
                 <input type="checkbox" v-model="filterStatusPending" />
@@ -261,7 +261,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             </div>
             <div class="kpi-text">
-              <span class="kpi-label">Total Audits</span>
+              <span class="kpi-label">Total Assessments</span>
               <strong class="kpi-value">{{ stats.total }}</strong>
             </div>
             <span v-if="stats.weekNew > 0" class="kpi-badge green">+{{ stats.weekNew }} this wk</span>
@@ -324,7 +324,7 @@
               <line x1="8" y1="11" x2="14" y2="11"></line>
             </svg>
           </div>
-          <h3>No audit submissions found</h3>
+          <h3>No assessment submissions found</h3>
           <p>We couldn't find any submissions matching your active search and filter criteria.</p>
           <button class="btn btn-primary-retro" @click="resetFilters" type="button">Reset Filters</button>
         </div>
@@ -415,7 +415,7 @@
                   @click="goToSubmission(sub.id)"
                   type="button"
                 >
-                  Review Audit
+                  Review Assessment
                 </button>
               </div>
             </div>
@@ -489,7 +489,7 @@
         <!-- Pagination Controls -->
         <div v-if="filteredSubmissions.length > pageSize" class="pagination-bar">
           <div class="pagination-info">
-            Showing {{ paginationStart + 1 }} to {{ Math.min(paginationEnd, filteredSubmissions.length) }} of {{ filteredSubmissions.length }} audits
+            Showing {{ paginationStart + 1 }} to {{ Math.min(paginationEnd, filteredSubmissions.length) }} of {{ filteredSubmissions.length }} assessments
           </div>
 
           <div class="pagination-controls">

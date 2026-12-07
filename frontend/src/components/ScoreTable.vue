@@ -123,12 +123,17 @@
 
                     <div class="qa-marks-group">
                       <span class="qa-label">Marks Awarded:</span>
-                      <span class="marks-pill" :class="getMarksPillClass(getAnswerValue(q.field))">
-                        <strong>{{ getMarksAwarded(getAnswerValue(q.field)) }}</strong> / 4 max marks
+                      <span v-if="isNA(getAnswerValue(q.field))" class="marks-pill marks-zero">
+                        <strong>Excluded</strong> (N/A)
                       </span>
-                      <span class="qa-marks-calc">
-                        ({{ getAnswerValue(q.field) || 'None' }} = {{ getMarksAwarded(getAnswerValue(q.field)) }} pts · weight 1.0)
-                      </span>
+                      <template v-else>
+                        <span class="marks-pill" :class="getMarksPillClass(getAnswerValue(q.field))">
+                          <strong>{{ getMarksAwarded(getAnswerValue(q.field)) }}</strong> / 4 max marks
+                        </span>
+                        <span class="qa-marks-calc">
+                          ({{ getAnswerValue(q.field) || 'None' }} = {{ getMarksAwarded(getAnswerValue(q.field)) }} pts · weight 1.0)
+                        </span>
+                      </template>
                     </div>
                   </div>
                 </div>
@@ -253,15 +258,39 @@ function getAnswerValue(field) {
   return null;
 }
 
+function isNA(val) {
+  if (!val) return false;
+  const v = String(val).toUpperCase().trim();
+  return v === 'NA' || v === 'N/A';
+}
+
 function getSectionCalcFormula(sec) {
+  const secScore = props.data?.[`${sec.key}_score`];
+  if (secScore === 'NA' || secScore === null) {
+    return 'Section marked Not Applicable (Excluded from overall index)';
+  }
   let total = 0;
+  let maxApplicable = 0;
   const items = sec.questions.map(q => {
     const ans = getAnswerValue(q.field);
+    if (isNA(ans)) {
+      return `${q.field.toUpperCase()}: N/A (Excluded)`;
+    }
     const marks = getMarksAwarded(ans);
     total += marks;
+    maxApplicable += 4;
     return `${q.field.toUpperCase()}: ${marks}pts (${ans || 'Unanswered'})`;
   });
-  return `${items.join(' + ')} = ${total} / 20 marks earned (${Math.round((total / 20) * 100)}%)`;
+  if (maxApplicable === 0) {
+    return 'Not applicable (0 applicable questions)';
+  }
+  const maxTotal = sec.questions.length * 4;
+  const pct = Math.round((total / maxApplicable) * 100);
+  if (maxApplicable === maxTotal) {
+    return `${items.join(' + ')} = ${total} / ${maxTotal} marks earned (${pct}%)`;
+  }
+  const rescaled = Number(((total / maxApplicable) * maxTotal).toFixed(2));
+  return `${items.join(' + ')} = ${total} / ${maxApplicable} applicable marks → rescaled to ${rescaled} / ${maxTotal} (${pct}%)`;
 }
 
 // ─── Canonical NIWI Standard Sections (Q5–Q44) ─────────
@@ -292,66 +321,66 @@ const FALLBACK_SECTIONS = [
     key: "we",
     label: "Work Environment & Adjustments",
     questions: [
-      { field: "q15", text: "Is there a clear, accessible process for employees to request reasonable adjustments without stigma?" },
-      { field: "q16", text: "Are flexible working arrangements (hours, locations, patterns) actively available and supported?" },
-      { field: "q17", text: "Are managers trained and empowered to understand, implement, and maintain reasonable adjustments?" },
-      { field: "q18", text: "Are assistive technologies, ergonomic equipment, and productivity software easily accessible?" },
-      { field: "q19", text: "Are adjustment requests handled promptly with periodic reviews to ensure ongoing effectiveness?" }
+      { field: "q15", text: "Workplace adjustments are available and accessible at all stages of the employee lifecycle (e.g., recruitment, onboarding, day-to-day work, progression, and transitions)." },
+      { field: "q16", text: "There are clear, well-communicated pathways for employees to request adjustments or access support, and this information is easy to find and understand across the organisation." },
+      { field: "q17", text: "Managers, HR, and people teams are equipped to explore, discuss, and implement workplace adjustments tailored to individual needs." },
+      { field: "q18", text: "Where possible, inclusive practices are built into standard ways of working (e.g., flexible communication, clear documentation, meeting norms), reducing the need for individuals to request adjustments." },
+      { field: "q19", text: "Adjustment policies and processes are regularly reviewed, using employee and manager feedback as well as data (where available) to assess effectiveness and improve over time." }
     ]
   },
   {
     key: "be",
     label: "Built Environment & Sensory",
     questions: [
-      { field: "q20", text: "Are quiet, low-stimulation focus areas or decompression spaces accessible to all employees?" },
-      { field: "q21", text: "Has the organisation addressed lighting, acoustic control, and sensory triggers across physical workspaces?" },
-      { field: "q22", text: "Is clear, consistent signage and intuitive wayfinding implemented throughout physical facilities?" },
-      { field: "q23", text: "Are employees allowed to personalise workstation sensory aspects (lighting levels, noise controls, seating)?" },
-      { field: "q24", text: "Has a structured sensory or physical accessibility audit been conducted within the past two years?" }
+      { field: "q20", text: "Workplace environments are designed or adapted using inclusive (universal design) principles to reduce sensory and accessibility barriers." },
+      { field: "q21", text: "We consider sensory impact in environmental decisions (e.g., lighting, noise, colours, materials, odours) and take steps to minimise common stressors." },
+      { field: "q22", text: "The physical workspace offers flexibility and choice in how and where employees work, including different workspace, seating and workstation options." },
+      { field: "q23", text: "There are designated quiet or low-stimulation spaces available for employees to focus, take breaks, or regulate when needed." },
+      { field: "q24", text: "Physical workplace barriers are addressed while hybrid/remote work remains available where it meets role requirements and individual needs." }
     ]
   },
   {
     key: "tm",
     label: "Talent Management & Development",
     questions: [
-      { field: "q25", text: "Are performance management and appraisal criteria designed to reward objective outcomes rather than conformity?" },
-      { field: "q26", text: "Do neurodivergent employees have equitable access to learning, skill development, and career advancement?" },
-      { field: "q27", text: "Are strengths-based career pathways and coaching models integrated into talent progression?" },
-      { field: "q28", text: "Are dedicated mentorship or sponsorship opportunities available for neurodivergent professionals?" },
-      { field: "q29", text: "Is employee retention and progression data tracked across diverse demographic groups to identify disparities?" }
+      { field: "q25", text: "Managers and team leads are trained on inclusive leadership practices and apply them in their day-to-day management." },
+      { field: "q26", text: "Managers provide regular, structured and balanced feedback, considering workplace barriers or unmet adjustment needs that may affect performance." },
+      { field: "q27", text: "Employees have access to support suited to their individual needs (e.g., coaching, wellbeing resources, or specialist support where needed) to help them work effectively and build on their strengths." },
+      { field: "q28", text: "Learning and development opportunities are designed to be accessible and inclusive by default (e.g., clear content, flexible formats, self-paced options, inclusive assessments)." },
+      { field: "q29", text: "Regular career and development conversations take place, using a strengths-based approach, with clear development plans and appropriate support to help employees progress." }
     ]
   },
   {
     key: "ca",
     label: "Communication & Accessibility",
     questions: [
-      { field: "q30", text: "Are corporate communications written in plain, unambiguous language free from unnecessary jargon?" },
-      { field: "q31", text: "Is critical company information and training delivered in multiple accessible formats (written, video, visual)?" },
-      { field: "q32", text: "Are meeting agendas, materials, and expectations distributed in advance to enable cognitive preparation?" },
-      { field: "q33", text: "Are digital tools, intranet systems, and software platforms audited for digital accessibility standards?" },
-      { field: "q34", text: "Can employees easily specify their preferred communication channels and collaborative styles?" }
+      { field: "q30", text: "Employees are trained to communicate in neuro-inclusive ways, including understanding different communication styles and how to adapt for internal and external audiences." },
+      { field: "q31", text: "Instructions, expectations, feedback and deadlines are communicated clearly, consistently and in a structured way to reduce ambiguity and support different information-processing needs." },
+      { field: "q32", text: "Information is available in usable and accessible formats where needed (e.g., transcripts, captions, recordings), and accessibility features (e.g., screen reader compatibility, alt text, colour contrast) are actively supported and encouraged." },
+      { field: "q33", text: "We use inclusive, respectful and non-stigmatising language when communicating about neurodiversity, recognising both individual strengths and the barriers or support needs people may experience." },
+      { field: "q34", text: "Our organisation has structured mechanisms to collect, review and act on feedback from employees and external stakeholders on communication and accessibility, with clear ownership and follow-through." }
     ]
   },
   {
     key: "pc",
     label: "Products & Customer Experience",
     questions: [
-      { field: "q35", text: "Are client-facing products, digital portals, and services designed with neuro-inclusive user experience in mind?" },
-      { field: "q36", text: "Are neurodivergent customers or community advocates included in product feedback, testing, and co-design?" },
-      { field: "q37", text: "Are frontline and customer support teams trained to assist neurodivergent clients respectfully and effectively?" },
-      { field: "q38", text: "Do digital customer touchpoints comply with international accessibility standards (such as WCAG AA)?" },
-      { field: "q39", text: "Is there a transparent, low-friction pathway for customers to request adjustments or alternative communication formats?" }
+      { field: "q35", text: "The organisation applies clear, structured and neuro-inclusive design principles across all its products, services and customer communication channels, including websites, digital platforms, social media and physical materials." },
+      { field: "q36", text: "Customers are able to engage through a range of contact methods (e.g., email, phone, webchat, written communication), allowing them to choose what works best for them." },
+      { field: "q37", text: "Physical customer environments are designed or adapted to reduce sensory overload where possible (e.g., managing noise, lighting, crowding, and visual stimuli)." },
+      { field: "q38", text: "Employees involved in product design and customer service are trained in neurodiversity awareness and inclusive practices." },
+      { field: "q39", text: "We regularly assess the neuro-inclusivity of products and customer interactions with input from neurodivergent users (e.g., through feedback, audits or user testing) and make improvements based on what we learn." }
     ]
   },
   {
     key: "sp",
     label: "Suppliers & Procurement",
     questions: [
-      { field: "q40", text: "Does your procurement process incorporate neurodiversity and inclusive employment criteria for vendors?" },
-      { field: "q41", text: "Are external contractors and suppliers expected to uphold basic workplace inclusion standards?" },
-      { field: "q42", text: "Does your organisation actively identify and partner with neurodiversity-led social enterprises and suppliers?" },
-      { field: "q43", text: "Is supplier DEI and inclusion alignment evaluated as part of recurring vendor performance reviews?" },
-      { field: "q44", text: "Does your organisation share neuro-inclusive practices and resource toolkits with supply chain partners?" }
+      { field: "q40", text: "Documents and communications with suppliers are clear, structured, and presented in neuro-inclusive formats across both digital and physical channels." },
+      { field: "q41", text: "When selecting new suppliers and reviewing existing suppliers, we consider their commitment to inclusive practices, including neurodiversity where possible." },
+      { field: "q42", text: "Employees involved in procurement and supply chain management are trained in neurodiversity awareness and inclusive practices." },
+      { field: "q43", text: "Suppliers and vendors are able to engage through a range of contact methods (e.g., email, phone, written communication), supporting different communication preferences." },
+      { field: "q44", text: "There are clear opportunities for suppliers and partners to provide feedback on our processes, and this feedback is used to improve inclusivity over time." }
     ]
   }
 ];

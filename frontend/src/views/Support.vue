@@ -46,7 +46,7 @@
       <div class="card info-card">
         <h2>Before you write</h2>
         <ul class="info-list">
-          <li>Include your organisation name if relevant to the audit tool.</li>
+          <li>Include your organisation name if relevant to the assessment tool.</li>
           <li>For submission issues, mention the respondent or submission ID.</li>
           <li>We aim to respond within 1–2 business days.</li>
         </ul>

@@ -986,7 +986,8 @@ async def get_submission(request: Request, submission_id: str):
     if r.get("answers"):
         answers = r["answers"]
         demographic_fields = ["function", "function_other", "country", "state_ut", "role", 
-                              "gender", "gender_other", "is_pwd", "is_neurodivergent", "is_marginalized"]
+                              "gender", "gender_other", "is_pwd", "is_neurodivergent", "is_marginalized",
+                              "note_lc", "note_ro", "note_we", "note_be", "note_tm", "note_ca", "note_pc", "note_sp"]
         for field in demographic_fields:
             if field in answers and field not in r:
                 r[field] = answers[field]
@@ -1841,14 +1842,24 @@ async def delete_all_records(request: Request):
     try:
         with get_db_transaction() as conn:
             with conn.cursor() as cur:
-                # 1. Clean email_dlq first to prevent foreign key NO ACTION violations
+                # 1. Clean dependent child queues and job tables first
                 cur.execute("DELETE FROM email_dlq")
+                cur.execute("DELETE FROM post_submit_jobs")
+                cur.execute("DELETE FROM submission_operation_states")
+                cur.execute("DELETE FROM service_bus_outbox")
+                cur.execute("DELETE FROM org_submission_links")
+                cur.execute("DELETE FROM submission_reassignments")
+                cur.execute("DELETE FROM admin_messages")
 
-                # 2. Delete all submissions (cascades to org_submission_links and submission_reassignments)
+                # 2. Delete all primary submissions
                 cur.execute("DELETE FROM submissions")
                 deleted_count = cur.rowcount
 
-                # 3. Reset invitation counters
+                # 3. Clean raw submissions and draft submissions
+                cur.execute("DELETE FROM raw_submissions")
+                cur.execute("DELETE FROM draft_submissions")
+
+                # 4. Reset invitation counters
                 cur.execute("UPDATE organization_invitations SET submission_count = 0")
 
         dashboard_cache.clear()

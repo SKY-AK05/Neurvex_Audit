@@ -40,8 +40,16 @@ async def register_or_login_org(request: Request, payload: RegisterPayload):
             with conn.cursor() as cur:
                 sender_address, sender_name = get_sender_for_send(cur)
     except Exception:
-        sender_address = os.environ.get("ACS_SENDER_ADDRESS", "founders@orchvate.in")
-        sender_name = os.environ.get("ACS_SENDER_NAME", "Orchvate")
+        sender_address = (
+            os.environ.get("ACS_SENDER_ADDRESS")
+            or os.environ.get("ACS-SENDER-ADDRESS")
+            or "founders@orchvate.in"
+        )
+        sender_name = (
+            os.environ.get("ACS_SENDER_NAME")
+            or os.environ.get("ACS-SENDER-NAME")
+            or "Orchvate"
+        )
 
     email_html = f"""
     <p>Hello,</p>
@@ -83,13 +91,17 @@ async def verify_magic_link(token: str):
         with get_db_connection() as conn:
             with conn:
                 with conn.cursor() as cur:
-                    # Get or Create Organization
-                    cur.execute("SELECT id FROM organizations WHERE name = %s", (company_name,))
+                    # Get or Create Organization (case-insensitive, whitespace-trimmed)
+                    clean_company = " ".join((company_name or "").split()).strip()
+                    cur.execute(
+                        "SELECT id, name FROM organizations WHERE LOWER(TRIM(name)) = LOWER(TRIM(%s)) AND is_deleted = FALSE ORDER BY updated_at DESC NULLS LAST LIMIT 1",
+                        (clean_company,)
+                    )
                     org_row = cur.fetchone()
                     if org_row:
                         org_id = org_row[0]
                     else:
-                        cur.execute("INSERT INTO organizations (name, is_active, is_deleted, approval_status) VALUES (%s, TRUE, FALSE, 'approved') RETURNING id", (company_name,))
+                        cur.execute("INSERT INTO organizations (name, is_active, is_deleted, approval_status) VALUES (%s, TRUE, FALSE, 'approved') RETURNING id", (clean_company,))
                         org_id = cur.fetchone()[0]
 
                     # Get or Create Org User

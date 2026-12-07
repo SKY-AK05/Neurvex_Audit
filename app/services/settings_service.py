@@ -166,20 +166,23 @@ def get_settings(cur=None) -> dict:
             _settings_cache_time = now
             return _settings_cache
 
+        def _get_col(idx, default=None):
+            return row[idx] if len(row) > idx else default
+
         _settings_cache = {
-            "sender_name": row[0] or _env_sender()["sender_name"],
-            "sender_address": row[1] or _env_sender()["sender_address"],
-            "notification_email": row[2] or "",
-            "notification_cc_email": row[3] or "",
-            "notifications_enabled": bool(row[4]),
-            "support_email": (row[5] or "").strip() or DEFAULT_SUPPORT_EMAIL,
-            "updated_at": row[6].isoformat() if row[6] else None,
-            "crm_sync_enabled": bool(row[7]),
-            "hubspot_api_key": row[8] or "",
-            "low_visibility_threshold": int(row[9]) if row[9] is not None else 50,
-            "draft_reminder_hours": int(row[10]) if len(row) > 10 and row[10] is not None else 2,
-            "draft_reminder_value": int(row[11]) if len(row) > 11 and row[11] is not None else (int(row[10]) if len(row) > 10 and row[10] is not None else 2),
-            "draft_reminder_unit": str(row[12]) if len(row) > 12 and row[12] else "hours"
+            "sender_name": _get_col(0) or _env_sender()["sender_name"],
+            "sender_address": _get_col(1) or _env_sender()["sender_address"],
+            "notification_email": _get_col(2) or "",
+            "notification_cc_email": _get_col(3) or "",
+            "notifications_enabled": bool(_get_col(4, False)),
+            "support_email": (_get_col(5) or "").strip() or DEFAULT_SUPPORT_EMAIL,
+            "updated_at": _get_col(6).isoformat() if _get_col(6) else None,
+            "crm_sync_enabled": bool(_get_col(7, False)),
+            "hubspot_api_key": _get_col(8) or "",
+            "low_visibility_threshold": int(_get_col(9)) if _get_col(9) is not None else 50,
+            "draft_reminder_hours": int(_get_col(10)) if _get_col(10) is not None else 2,
+            "draft_reminder_value": int(_get_col(11)) if _get_col(11) is not None else (int(_get_col(10)) if _get_col(10) is not None else 2),
+            "draft_reminder_unit": str(_get_col(12)) if _get_col(12) else "hours"
         }
         _settings_cache_time = now
         return _settings_cache
@@ -299,7 +302,9 @@ def get_sender_for_send(cur) -> Tuple[str, str]:
 
 def is_acs_configured() -> bool:
     """Check if Azure Communication Services is configured."""
-    acs_conn = os.environ.get("ACS_CONNECTION_STRING") or os.environ.get("ACS-CONNECTION-STRING", "")
+    acs_conn = os.environ.get("ACS_CONNECTION_STRING")
+    if acs_conn is None:
+        acs_conn = os.environ.get("ACS-CONNECTION-STRING", "")
     return bool(acs_conn and acs_conn.strip())
 
 

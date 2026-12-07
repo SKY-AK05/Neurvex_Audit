@@ -70,9 +70,9 @@ export function normalizeEmailHtml(content) {
       parts.push("<hr>");
       continue;
     }
-    if (trimmed === "OVERALL AUDIT SUMMARY") {
+    if (trimmed === "OVERALL AUDIT SUMMARY" || trimmed === "OVERALL ASSESSMENT SUMMARY") {
       flushParagraph();
-      parts.push("<h3>Overall Audit Summary</h3>");
+      parts.push("<h3>Overall Assessment Summary</h3>");
       continue;
     }
     if (trimmed === "SYNOPSIS:") {

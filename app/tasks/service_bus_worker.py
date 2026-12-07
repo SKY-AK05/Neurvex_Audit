@@ -131,7 +131,7 @@ def claim_and_execute_operation(
                             meta = json.loads(meta)
                         except Exception:
                             meta = {}
-                    return {"status": existing[0], "result_metadata": meta}
+                    return {"status": existing[0], "result_metadata": meta, "reused": True}
                 else:
                     logger.warning("Operation %s for submission %s currently locked by another worker, skipping.",
                                    operation_type, submission_id)
@@ -280,7 +280,15 @@ def handle_submission_created(
     sub_uuid = str(submission_id).strip()
 
     if prefetched_row:
-        raw_id, form_payload, raw_retries, raw_idemp, raw_org_id, raw_status = prefetched_row
+        if len(prefetched_row) == 6:
+            raw_id, form_payload, raw_retries, raw_idemp, raw_org_id, raw_status = prefetched_row
+        else:
+            raw_id = prefetched_row[0]
+            form_payload = prefetched_row[1] if len(prefetched_row) > 1 else {}
+            raw_retries = prefetched_row[2] if len(prefetched_row) > 2 else 0
+            raw_idemp = prefetched_row[3] if len(prefetched_row) > 3 else ""
+            raw_org_id = prefetched_row[4] if len(prefetched_row) > 4 else None
+            raw_status = prefetched_row[5] if len(prefetched_row) > 5 else "PENDING"
     else:
         # Step 1: Load raw submission
         with get_db_connection() as conn:
@@ -299,7 +307,15 @@ def handle_submission_created(
             logger.warning("Raw submission %s not found in database. Cannot process.", sub_uuid)
             return
 
-        raw_id, raw_idemp, raw_org_id, form_payload, raw_status, raw_retries = raw_row
+        if len(raw_row) == 6:
+            raw_id, raw_idemp, raw_org_id, form_payload, raw_status, raw_retries = raw_row
+        else:
+            raw_id = raw_row[0]
+            raw_idemp = raw_row[1] if len(raw_row) > 1 else ""
+            raw_org_id = raw_row[2] if len(raw_row) > 2 else None
+            form_payload = raw_row[3] if len(raw_row) > 3 else {}
+            raw_status = raw_row[4] if len(raw_row) > 4 else "PENDING"
+            raw_retries = raw_row[5] if len(raw_row) > 5 else 0
 
     if raw_status == "COMPLETED":
         logger.info("Submission %s already marked COMPLETED. Skipping duplicate execution.", sub_uuid)
@@ -322,7 +338,15 @@ def handle_submission_created(
                 )
 
     try:
-        data = form_payload if isinstance(form_payload, dict) else json.loads(form_payload)
+        if isinstance(form_payload, dict):
+            data = form_payload
+        elif isinstance(form_payload, str) and form_payload.strip():
+            try:
+                data = json.loads(form_payload)
+            except Exception:
+                data = {}
+        else:
+            data = {}
 
         # Step 2: Scoring Calculation
         sections, threshold = get_form_sections_metadata(None)

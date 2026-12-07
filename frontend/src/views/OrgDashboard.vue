@@ -23,7 +23,7 @@
           <p>Maturity score history and reports over time.</p>
         </div>
         <div class="actions">
-          <button class="btn-primary-pill" @click="$router.push('/')">Re-Audit Organisation</button>
+          <button class="btn-primary-pill" @click="$router.push('/')">Re-Assess Organisation</button>
           <button class="btn-ghost-pill" @click="handleLogout">Logout</button>
         </div>
       </header>
@@ -38,7 +38,7 @@
             <h3>Current Maturity Status</h3>
             <div class="status-badge-wrap">
               <span class="badge-status">{{ currentLevel || 'In Progress' }}</span>
-              <span class="last-date" v-if="lastAuditDate">Last Audited: {{ fmtDate(lastAuditDate) }}</span>
+              <span class="last-date" v-if="lastAuditDate">Last Assessed: {{ fmtDate(lastAuditDate) }}</span>
             </div>
           </div>
 
@@ -72,17 +72,17 @@
                 stroke-width="2.5"
               />
             </svg>
-            <p v-else class="empty-chart">Submit your first audit to see progress over time.</p>
+            <p v-else class="empty-chart">Submit your first assessment to see progress over time.</p>
           </div>
         </div>
 
         <!-- Right: Submissions List -->
         <div class="side-card card">
           <div class="side-header">
-            <h3>Audit Submissions</h3>
+            <h3>Assessment Submissions</h3>
             <span class="count-badge" v-if="submissions.length">{{ submissions.length }}</span>
           </div>
-          <div v-if="submissions.length === 0" class="empty-list">No audits submitted yet.</div>
+          <div v-if="submissions.length === 0" class="empty-list">No assessments submitted yet.</div>
           <div v-else class="audit-list">
             <div v-for="s in submissions" :key="s.id" class="audit-item">
               <div class="audit-meta">

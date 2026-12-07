@@ -93,6 +93,8 @@ export function buildDetailedCSV(submissions) {
     // Section scores
     ...Object.values(SECTION_SCORE_LABELS).map(s => `${s} Score`),
     ...Object.values(SECTION_SCORE_LABELS).map(s => `${s} Level`),
+    // Dimension Comments (P7-02)
+    ...Object.values(SECTION_SCORE_LABELS).map(s => `${s} Comments`),
     // Overall
     "Overall Score (/20)",
     "Overall Maturity Level",
@@ -100,9 +102,10 @@ export function buildDetailedCSV(submissions) {
   ];
 
   const rows = submissions.map(s => {
-    const qAnswers = Object.keys(QUESTION_LABELS).map(qk => s[qk] || "");
+    const qAnswers = Object.keys(QUESTION_LABELS).map(qk => s[qk] || (s.answers && s.answers[qk]) || "");
     const sectionScores = Object.keys(SECTION_SCORE_LABELS).map(k => s[`${k}_score`] ?? "N/A");
     const sectionLevels = Object.keys(SECTION_SCORE_LABELS).map(k => s[`${k}_level`] || "N/A");
+    const sectionComments = Object.keys(SECTION_SCORE_LABELS).map(k => s[`note_${k}`] || (s.answers && s.answers[`note_${k}`]) || "");
 
     return [
       formatDate(s.submitted_at),
@@ -116,6 +119,7 @@ export function buildDetailedCSV(submissions) {
       ...qAnswers,
       ...sectionScores,
       ...sectionLevels,
+      ...sectionComments,
       s.overall_avg ?? "",
       s.overall_level || "",
       s.status || "",

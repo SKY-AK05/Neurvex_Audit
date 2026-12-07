@@ -10,6 +10,7 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
   const resumeUrl = ref("");
   const draftId = ref(null);
   const draftRestored = ref(false);
+  const isSubmitted = ref(false);
   let lastSyncedEmail = "";
 
   let debounceTimer = null;
@@ -66,6 +67,7 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
   }
 
   async function syncToBackend(sendEmail = false) {
+    if (isSubmitted.value) return "";
     const email = (formData.email || "").trim();
     if (!email) {
       saveToLocal();
@@ -153,12 +155,17 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
 
   // As user types or changes an answer: immediately shows loading/saving, then flips to saved
   function triggerAutoSave() {
+    if (isSubmitted.value) return;
     saveToLocal();
     isSaving.value = true;
     saveStatus.value = "saving";
 
     if (debounceTimer) clearTimeout(debounceTimer);
     debounceTimer = setTimeout(async () => {
+      if (isSubmitted.value) {
+        isSaving.value = false;
+        return;
+      }
       if (formData.email && formData.email.trim()) {
         await syncToBackend(false);
       } else {
@@ -170,6 +177,10 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
   }
 
   function clearDraft() {
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+      debounceTimer = null;
+    }
     localStorage.removeItem("nd_draft_state");
     localStorage.removeItem("nd_draft_id");
     localStorage.removeItem("nd_resume_ready");
@@ -185,6 +196,7 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
 
   // Watch for step changes: flush save immediately
   watch(currentStep, () => {
+    if (isSubmitted.value) return;
     saveToLocal();
     if (formData.email && formData.email.trim()) {
       if (debounceTimer) clearTimeout(debounceTimer);
@@ -210,6 +222,7 @@ export function useDraftSaving(formData, currentStep, API_BASE = "/api") {
     resumeUrl,
     draftId,
     draftRestored,
+    isSubmitted,
     restoreLocalDraft,
     saveToLocal,
     syncToBackend,

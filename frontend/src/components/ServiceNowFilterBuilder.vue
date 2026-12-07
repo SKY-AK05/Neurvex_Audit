@@ -315,7 +315,7 @@
           <input
             v-model="newFilterName"
             type="text"
-            placeholder="e.g. Critical High-Priority Audits"
+            placeholder="e.g. Critical High-Priority Assessments"
             class="sn-input"
             autofocus
           />

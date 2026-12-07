@@ -286,7 +286,7 @@ def calculate_scores_pure(data: dict, sections: list = None, threshold: int = 50
 
     valid_scores = [s[2] for s in section_scores if s[2] != "NA"]
     overall_avg = round(sum(valid_scores) / len(valid_scores), 2) if valid_scores else 0
-    overall_level = get_maturity_level(int(overall_avg))
+    overall_level = get_maturity_level(round(overall_avg))
     result["overall_avg"] = overall_avg
     result["overall_level"] = overall_level
     result["dimension_scores"] = dimension_scores

@@ -7,13 +7,13 @@
 
       <div v-if="loading" class="loader-wrap">
         <div class="spinner"></div>
-        <h2 class="loader-title">Resuming Audit</h2>
+        <h2 class="loader-title">Resuming Assessment</h2>
         <p class="loader-desc">Verifying your secure session token and restoring your saved progress…</p>
       </div>
 
       <div v-else-if="error" class="error-wrap">
         <div class="error-icon">!</div>
-        <h2>Cannot Resume Audit</h2>
+        <h2>Cannot Resume Assessment</h2>
         <p class="error-msg">{{ error }}</p>
         <router-link to="/" class="btn-primary-pill">Start New Assessment →</router-link>
       </div>

@@ -11,9 +11,26 @@ HUBSPOT_ACCESS_TOKEN = os.environ.get("HUBSPOT_ACCESS_TOKEN", "")
 
 
 def get_hubspot_token() -> str:
-    """Retrieve HubSpot access token from module attribute, environment, or config."""
+    """Retrieve HubSpot access token from module attribute, environment, or database settings."""
     global HUBSPOT_ACCESS_TOKEN
-    return (HUBSPOT_ACCESS_TOKEN or os.environ.get("HUBSPOT_ACCESS_TOKEN", "")).strip()
+    token = (
+        HUBSPOT_ACCESS_TOKEN
+        or os.environ.get("HUBSPOT_ACCESS_TOKEN")
+        or os.environ.get("HUBSPOT-ACCESS-TOKEN")
+    )
+    if token and str(token).strip():
+        return str(token).strip()
+    # Fallback to app_settings configured via Admin Settings UI
+    try:
+        from app.services.settings_service import get_settings
+        settings = get_settings()
+        if settings.get("crm_sync_enabled", True):
+            db_key = (settings.get("hubspot_api_key") or "").strip()
+            if db_key:
+                return db_key
+    except Exception as e:
+        logger.debug("Could not load HubSpot token from database settings: %s", e)
+    return ""
 
 
 def is_hubspot_configured() -> bool:

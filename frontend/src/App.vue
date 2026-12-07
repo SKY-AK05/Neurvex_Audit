@@ -59,8 +59,8 @@
                 <p class="bell-pop-title">Submission alerts</p>
                 <p class="bell-pop-text">
                   {{ notificationsEnabled
-                    ? 'You will receive an email when a new audit is submitted.'
-                    : 'Turn on to get emailed when someone submits an audit.' }}
+                    ? 'You will receive an email when a new assessment is submitted.'
+                    : 'Turn on to get emailed when someone submits an assessment.' }}
                 </p>
                 <p v-if="notificationEmail" class="bell-pop-email">→ {{ notificationEmail }}</p>
                 <p v-else class="bell-pop-warn">Add a notification email in Settings first.</p>
@@ -314,7 +314,7 @@ async function onBellClick() {
     bellOpen.value = true;
     bellMsgType.value = "success";
     bellMsg.value = notificationsEnabled.value
-      ? "Alerts turned on — you will be emailed for new audits."
+      ? "Alerts turned on — you will be emailed for new assessments."
       : "Alerts turned off.";
   } catch (e) {
     bellOpen.value = true;
@@ -436,6 +436,17 @@ body.accessibility-highcontrast .opt-btn {
   background: #000 !important;
   color: #fff !important;
   border-color: #fff !important;
+}
+
+body.accessibility-highcontrast .opt-btn.selected {
+  background: #FFFF00 !important;
+  color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+body.accessibility-highcontrast .opt-btn.selected .radio-indicator {
+  color: #000000 !important;
 }
 
 #app, .app-shell {

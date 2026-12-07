@@ -14,7 +14,7 @@
       <div class="card">
         <h2>Email sender</h2>
         <p class="card-hint">
-          Used as the from address when sending audit results to respondents.
+          Used as the from address when sending assessment results to respondents.
           Must be a domain verified in Azure Communication Services.
         </p>
         <div class="fields-row">
@@ -32,7 +32,7 @@
       <div class="card">
         <h2>Support &amp; notifications</h2>
         <p class="card-hint">
-          Support form messages are delivered to the support inbox. The notification email receives an alert each time a new audit is submitted.
+          Support form messages are delivered to the support inbox. The notification email receives an alert each time a new assessment is submitted.
         </p>
         <div class="fields-row">
           <div class="field">
@@ -59,7 +59,7 @@
       <div class="card">
         <h2>Scoring &amp; analysis</h2>
         <p class="card-hint">
-          Configure how audit responses are analyzed and flagged in the report.
+          Configure how assessment responses are analyzed and flagged in the report.
         </p>
         <div class="fields-row">
           <div class="field">
@@ -266,7 +266,7 @@
       <div v-if="isSuperAdmin" class="card danger-zone">
         <h2 style="color: #C0392B;">⚠️ Danger Zone</h2>
         <p class="card-hint">
-          <strong>Delete all submission records permanently.</strong> This action cannot be undone. All audit submissions, scores, and email drafts will be permanently deleted from the database. Organisations and admin user accounts will NOT be deleted.
+          <strong>Delete all submission records permanently.</strong> This action cannot be undone. All assessment submissions, scores, and email drafts will be permanently deleted from the database. Organisations and admin user accounts will NOT be deleted.
         </p>
         <div class="delete-section">
           <div class="field" style="max-width: 400px;">
@@ -565,7 +565,7 @@ async function confirmDeleteAll() {
   const confirmed = confirm(
     "⚠️ WARNING: This will permanently delete ALL submission records from the database.\n\n" +
     "This includes:\n" +
-    "• All audit submissions\n" +
+    "• All assessment submissions\n" +
     "• All scores and analysis\n" +
     "• All email drafts\n" +
     "• All submission history\n\n" +
