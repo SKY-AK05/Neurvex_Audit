@@ -2138,8 +2138,11 @@ async function pollSubmissionStatus(subId) {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-bottom: 1.5rem;
-  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(22, 16, 87, 0.06);
+  gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 .intro-branding {
@@ -2181,30 +2184,23 @@ async function pollSubmissionStatus(subId) {
 .intro-hero-layout {
   flex: 1;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0.75rem 5% 3rem;
+  padding: 0.85rem 5% 1.25rem;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-height: 0;
 }
 
-.hero-top-branding {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  margin-bottom: 1.25rem;
-  gap: 2rem;
-}
-
 .hero-content-wrapper {
+  flex: 1;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.12fr 0.88fr;
   grid-template-rows: auto auto;
   gap: 0 3rem;
-  align-items: start;
+  align-items: center;
+  align-content: center;
   width: 100%;
 }
 
@@ -2283,13 +2279,13 @@ async function pollSubmissionStatus(subId) {
 }
 
 .hero-title {
-  font-size: clamp(2rem, 2.75vw, 2.75rem);
+  font-size: clamp(1.65rem, 2.25vw, 2.25rem);
   font-weight: 800;
   color: var(--c-primary-dark, #161057);
   letter-spacing: -0.025em;
   line-height: 1.15;
-  margin: 0.5rem 0 1.25rem 0;
-  max-width: 560px;
+  margin: 0 0 0.75rem 0;
+  max-width: 580px;
   font-family: 'Fraunces', serif;
   cursor: pointer;
   text-wrap: balance;
@@ -2313,18 +2309,18 @@ async function pollSubmissionStatus(subId) {
 }
 
 .hero-desc {
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.925rem;
+  line-height: 1.54;
   color: #374151;
-  margin: 0 0 0.875rem 0;
+  margin: 0 0 0.55rem 0;
   font-family: var(--font-body);
 }
 
 .hero-source-citation {
-  font-size: 0.8125rem;
+  font-size: 0.775rem;
   color: #64748B;
-  margin: -0.4rem 0 1rem 0;
-  line-height: 1.45;
+  margin: -0.25rem 0 0.6rem 0;
+  line-height: 1.4;
   font-style: normal;
 }
 
@@ -2333,16 +2329,17 @@ async function pollSubmissionStatus(subId) {
 }
 
 .hero-highlight-box {
-  background: rgba(241, 245, 249, 0.8);
+  background: rgba(241, 245, 249, 0.85);
   border: 1px solid rgba(148, 163, 184, 0.25);
+  border-left: 3.5px solid var(--c-primary-dark, #161057);
   border-radius: 10px;
-  padding: 1rem 1.25rem;
-  margin: 1rem 0 0 0;
+  padding: 0.7rem 1rem;
+  margin: 0.6rem 0 0 0;
 }
 
 .hero-desc-boxed {
-  font-size: 0.9rem;
-  line-height: 1.6;
+  font-size: 0.875rem;
+  line-height: 1.52;
   color: #1e293b;
   margin: 0;
   font-family: var(--font-body);
@@ -2350,18 +2347,18 @@ async function pollSubmissionStatus(subId) {
 
 .hero-info-badges {
   display: flex;
-  gap: 0.75rem;
-  margin: 1.75rem 0 0.625rem 0;
+  gap: 0.65rem;
+  margin: 0.85rem 0 0.4rem 0;
   flex-wrap: wrap;
 }
 
 .info-badge {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
   border-radius: 8px;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
   font-family: var(--font-body);
   font-weight: 500;
 }
@@ -2388,10 +2385,10 @@ async function pollSubmissionStatus(subId) {
 }
 
 .hero-note {
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.45;
   color: #6b7280;
-  margin: 0.5rem 0 0 0;
+  margin: 0.25rem 0 0 0;
   font-family: var(--font-body);
   font-style: italic;
 }
@@ -2432,10 +2429,10 @@ async function pollSubmissionStatus(subId) {
   grid-row: 2;
   display: flex;
   justify-content: flex-start;
-  margin-top: 1.75rem;
+  margin-top: 0.9rem;
   padding-top: 0;
   width: 100%;
-  align-self: stretch;
+  align-self: start;
 }
 
 .hero-cta-btn {
@@ -2493,18 +2490,19 @@ async function pollSubmissionStatus(subId) {
   grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
+  align-self: center;
   position: relative;
   padding: 0;
-  height: 100%;
-  gap: 1.5rem;
-  margin-top: clamp(7rem, 9.6vw, 11rem);
+  height: auto;
+  gap: 1rem;
+  margin-top: 0;
 }
 
 .clipart-card {
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -2513,14 +2511,14 @@ async function pollSubmissionStatus(subId) {
 
 .perspectives-box {
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   background: #FFFFFF;
   border: 1px solid rgba(148, 163, 184, 0.25);
   border-radius: 12px;
-  padding: 1.5rem 2rem;
+  padding: 1.1rem 1.75rem;
   text-align: center;
-  box-shadow: 0 2px 8px rgba(22, 16, 87, 0.04);
-  margin-top: 1.5rem;
+  box-shadow: 0 2px 10px rgba(22, 16, 87, 0.04);
+  margin-top: 0;
 }
 
 .perspectives-label {
@@ -2577,7 +2575,7 @@ async function pollSubmissionStatus(subId) {
 .niwi-hero-image {
   width: 100%;
   height: auto;
-  max-height: 520px;
+  max-height: clamp(260px, 38vh, 410px);
   object-fit: contain;
   filter: drop-shadow(0 12px 32px rgba(22, 16, 87, 0.08));
   display: block;
@@ -3093,7 +3091,7 @@ async function pollSubmissionStatus(subId) {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem 3rem 0;
+  padding: 1.15rem 2.5rem 1.75rem;
   max-width: 1240px;
   margin: 0 auto;
   width: 100%;
@@ -3102,7 +3100,7 @@ async function pollSubmissionStatus(subId) {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   min-height: 0;
-  gap: 1.25rem;
+  gap: 1rem;
   box-sizing: border-box;
 }
 
@@ -3110,7 +3108,7 @@ async function pollSubmissionStatus(subId) {
   background: #FFFFFF;
   border: 1px solid rgba(22, 16, 87, 0.08);
   border-radius: 16px;
-  padding: 1.6rem 2rem;
+  padding: 1.25rem 1.65rem;
   text-align: left;
   width: 100%;
   box-shadow: 0 2px 10px rgba(22, 16, 87, 0.03);
@@ -3179,11 +3177,11 @@ async function pollSubmissionStatus(subId) {
   background: #FFFFFF;
   border: 1px solid rgba(22, 16, 87, 0.08);
   border-radius: 16px;
-  padding: 1.6rem 2rem;
+  padding: 1.25rem 1.65rem;
 }
 
 .flow-header-area {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.95rem;
   text-align: left;
 }
 
@@ -3219,17 +3217,17 @@ async function pollSubmissionStatus(subId) {
 
 .flow-main-heading {
   font-family: 'Fraunces', serif;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--c-primary-dark, #161057);
   letter-spacing: -0.02em;
   line-height: 1.25;
-  margin: 0 0 0.45rem 0;
+  margin: 0 0 0.35rem 0;
 }
 
 .flow-subtitle {
-  font-size: 0.95rem;
-  line-height: 1.55;
+  font-size: 0.92rem;
+  line-height: 1.5;
   color: #475569;
   margin: 0;
   font-family: var(--font-body);
@@ -3246,7 +3244,7 @@ async function pollSubmissionStatus(subId) {
   flex: 1 1 0;
   min-width: 0;
   border-radius: 16px;
-  padding: 1.4rem 1.35rem 1.3rem;
+  padding: 1.15rem 1.2rem 1.1rem;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -3398,7 +3396,7 @@ async function pollSubmissionStatus(subId) {
 
 .benefit-card {
   border-radius: 16px;
-  padding: 1.35rem 1.25rem 1.25rem;
+  padding: 1.1rem 1.15rem 1.05rem;
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -3465,10 +3463,10 @@ async function pollSubmissionStatus(subId) {
   background: #FFFDF5;
   border: 1.5px solid #FEF3C7;
   border-radius: 9999px;
-  padding: 0.75rem 2rem;
+  padding: 0.65rem 1.75rem;
   width: 100%;
   max-width: 820px;
-  margin: 0.5rem auto 0;
+  margin: 0.85rem auto 0;
   box-shadow: 0 1px 3px rgba(217, 119, 6, 0.04);
 }
 
@@ -3514,12 +3512,13 @@ async function pollSubmissionStatus(subId) {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0.85rem 1.75rem;
+  padding: 0.75rem 1.5rem;
   background: #F1F4FD;
   border-radius: 14px;
   text-align: left;
   max-width: 820px;
-  margin: 0.5rem auto 0;
+  width: 100%;
+  margin: 0.15rem auto 0;
 }
 
 .perspective-eye-icon {
